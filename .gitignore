@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.agent_memory.json
+.agent_failures.jsonl
+*.log
+grep.exe.stackdump
+.DS_Store
+Thumbs.db
