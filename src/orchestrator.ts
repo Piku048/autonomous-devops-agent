@@ -47,7 +47,7 @@ export class ReActOrchestrator {
 
   constructor(config: AgentConfig = {}) {
     const apiKey = config.apiKey || process.env.GEMINI_API_KEY;
-    this.modelName = config.modelName || process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    this.modelName = config.modelName || process.env.GEMINI_MODEL || 'gemini-3.5-flash';
     this.maxIterations = config.maxIterations || Number(process.env.MAX_ITERATIONS) || 10;
     this.workspaceDir = config.workspaceDir || process.cwd();
     this.allowRead = config.allowRead !== false;

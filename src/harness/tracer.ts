@@ -64,7 +64,7 @@ export class HarnessTracer {
       startTime: new Date().toISOString(),
       attributes: {
         'agent.system': 'autonomous-devops-agent',
-        'agent.model': process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+        'agent.model': process.env.GEMINI_MODEL || 'gemini-3.5-flash',
         'agent.framework': 'react-mcp'
       },
       status: 'UNSET'

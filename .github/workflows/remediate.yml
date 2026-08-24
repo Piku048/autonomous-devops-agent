@@ -46,7 +46,7 @@ jobs:
       - name: 5. Execute Autonomous Code Remediation Agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: "gemini-2.5-flash"
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
           MAX_ITERATIONS: "10"
         run: |
           GOAL="${{ github.event.inputs.custom_goal || 'Inspect workspace, identify root cause of failing tests in test_failure.log, fix the code, and ensure all tests pass cleanly.' }}"

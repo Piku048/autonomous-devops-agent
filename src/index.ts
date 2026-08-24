@@ -10,7 +10,7 @@ async function main() {
   console.log(`================================================================\n`);
 
   const orchestrator = new ReActOrchestrator({
-    modelName: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    modelName: process.env.GEMINI_MODEL || 'gemini-3.5-flash',
     maxIterations: 10
   });
 

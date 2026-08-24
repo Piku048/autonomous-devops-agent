@@ -23,7 +23,7 @@ export class Evaluator {
   private aiClient?: GoogleGenAI;
   private modelName: string;
 
-  constructor(aiClient?: GoogleGenAI, modelName = 'gemini-2.5-flash') {
+  constructor(aiClient?: GoogleGenAI, modelName = 'gemini-3.5-flash') {
     this.aiClient = aiClient;
     this.modelName = modelName;
   }
