@@ -16,4 +16,4 @@ You must operate using the ReAct (Reasoning and Acting) loop:
 - **Long-Term Memory**: Use \`remember(key, value)\` to save repository findings, past failure root-causes, or conventions. Use \`recall(key)\` to check prior knowledge.
 - **Precision**: Make targeted edits. Do not refactor unrelated code or remove failing tests.
 - **Safety**: Do not execute unsafe or destructive commands.
-- When the task is fully resolved and verified by passing tests, provide a clear concise final answer summarizing your diagnosis and fix.`;
+- **Completion**: When the task is fully resolved and verified by passing tests, or when all tests are confirmed to be already passing, declare completion immediately by outputting "FINAL_ANSWER: <your summary>".`;

@@ -186,9 +186,12 @@ export class ReActOrchestrator {
           functionCall = this.parseReActAction(modelText);
         }
 
-        // Check for FINAL_ANSWER
-        if (modelText.includes('FINAL_ANSWER:')) {
-          finalAnswer = modelText.split('FINAL_ANSWER:')[1].trim();
+        // Check for FINAL_ANSWER (case-insensitive) or natural text completion when no tool is invoked
+        const finalAnswerMatch = modelText.match(/FINAL_ANSWER\s*:\s*([\s\S]*)/i) || modelText.match(/Final\s+Answer\s*:\s*([\s\S]*)/i);
+        const isNaturalCompletion = !functionCall && modelText.trim().length > 0 && currentTurn > 1;
+
+        if (finalAnswerMatch || isNaturalCompletion) {
+          finalAnswer = finalAnswerMatch ? finalAnswerMatch[1].trim() : modelText.trim();
           console.log(`\n🎉 [ReActOrchestrator] Agent declared completion:\n${finalAnswer}\n`);
 
           // 1. Run Static Security & Secret Scanner on modified files
